@@ -1,0 +1,47 @@
+CREATE table Vendor (
+  VendorID varchar(50),
+  VendorName varchar(50),
+  ContactNumber varchar(50)
+);
+INSERT INTO Vendor VALUES ('V00001', 'Universal Robina Corporation' ,'8633-7631');
+INSERT INTO Vendor VALUES ('V00002', 'Liwayway Marketing Corporation' ,'8884-8441');
+INSERT INTO Vendor VALUES ('V00003', 'Monde Nissin' ,'7759-7500');
+
+select * from vendor;
+
+
+
+CREATE table Items (
+  ItemID varchar(50),
+  ItemName varchar(50),
+  VendorID varchar(50)
+);
+
+INSERT INTO Items VALUES ('P000101', 'Jack n Jill Piattos','V00001');
+INSERT INTO Items VALUES ('P000101', 'Jack n Jill','V00001');
+INSERT INTO Items VALUES ('P001005', 'Oishi Prawn Crackers','V00002');
+INSERT INTO Items VALUES ('P030007', 'Regent Cheese Ring','V00004');
+
+select * from Items;
+
+SELECT
+  Vendor.VendorName,
+  Items.ItemName
+FROM Vendor
+inner Join items On Vendor.VendorID = items.VendorID;
+
+-- Left Join
+SELECT
+  Vendor.VendorName,
+  Items.ItemName
+FROM Vendor
+Left Join items On Vendor.VendorID = items.VendorID;
+
+
+
+SELECT
+  Vendor.VendorName,
+  Items.ItemName
+FROM Vendor
+right Join items On Vendor.VendorID = items.VendorID
+
